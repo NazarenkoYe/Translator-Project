@@ -1,0 +1,7 @@
+text_file = SteveJobs.txt
+language = ga
+module = Module1
+output = screen
+max_characters = 800
+max_words = 120
+max_sentences = 5
