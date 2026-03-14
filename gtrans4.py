@@ -1,22 +1,20 @@
+import asyncio
 from Package.Module1 import TransLate, LangDetect, CodeLang, LanguageList
 
-def main():
+async def main():
     text = "Добрий день"
+
     print("Original text:")
     print(text)
-    print()
-    print("Language detection:")
-    print(LangDetect(text))
-    print()
-    print("Translation to English:")
-    print(TransLate(text, "uk", "en"))
-    print()
-    print("CodeLang examples:")
-    print("Code for 'english':", CodeLang("english"))
+    print("\nLanguage detection:")
+    print(await LangDetect(text))
+    print("\nTranslation to English:")
+    print(await TransLate(text, "en"))
+    print("\nCodeLang examples:")
+    print("Code for 'English':", CodeLang("English"))
     print("Language for 'en':", CodeLang("en"))
-    print()
-    print("Language list with translation:")
-    LanguageList("screen", text)
+    print("\nLanguage list:")
+    await LanguageList("screen", text)
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
